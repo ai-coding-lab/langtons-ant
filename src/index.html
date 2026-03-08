@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Langton's Ant Playground</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="bg-pattern" aria-hidden="true"></div>
+
+    <main class="app-shell">
+        <header class="hero">
+            <p class="eyebrow">Cellular Automata Lab</p>
+            <h1>Langton's Ant Playground</h1>
+            <p class="subtitle">単純ルールから生まれるカオスと秩序を観察</p>
+        </header>
+
+        <section class="workspace">
+            <div class="stage-card">
+                <div class="stage-meta">
+                    <div class="stat">
+                        <span class="label">Step</span>
+                        <span id="stepCount" class="value">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="label">Ants</span>
+                        <span id="antCountStat" class="value">1</span>
+                    </div>
+                    <div class="stat">
+                        <span class="label">Direction</span>
+                        <span id="antDirection" class="value">↑</span>
+                    </div>
+                    <div class="stat">
+                        <span class="label">Phase</span>
+                        <span id="phaseValue" class="value">Seed</span>
+                    </div>
+                </div>
+
+                <div class="canvas-wrap" id="canvasWrap">
+                    <canvas id="simCanvas" aria-label="Langton ant simulation"></canvas>
+                </div>
+
+                <p class="hint">白マス: 右回転 / 黒マス: 左回転。境界はトーラス状に接続。</p>
+            </div>
+
+            <aside class="control-card">
+                <h2>Controls</h2>
+
+                <div class="preset-row" role="group" aria-label="presets">
+                    <button class="chip" data-preset="classic" type="button">Highway Reveal</button>
+                    <button class="chip" data-preset="storm" type="button">Neon Storm</button>
+                    <button class="chip" data-preset="galaxy" type="button">Galaxy Heat</button>
+                </div>
+
+                <div class="control-grid">
+                    <label class="field">
+                        <span>グリッドサイズ</span>
+                        <input id="gridSize" type="number" min="32" max="512" step="16" value="128">
+                    </label>
+
+                    <label class="field">
+                        <span>アリ数</span>
+                        <input id="antCount" type="number" min="1" max="16" value="1">
+                    </label>
+
+                    <label class="field">
+                        <span>ルール文字列 (L/R)</span>
+                        <input id="ruleString" type="text" value="RL" maxlength="16" spellcheck="false">
+                    </label>
+
+                    <label class="field">
+                        <span>表示モード</span>
+                        <select id="visualMode">
+                            <option value="classic">Classic</option>
+                            <option value="neon">Neon</option>
+                            <option value="heat">Heatmap</option>
+                        </select>
+                    </label>
+
+                    <label class="field">
+                        <span>速度: <strong id="speedLabel">180</strong> cycle/s</span>
+                        <input id="speed" type="range" min="1" max="6000" step="1" value="180">
+                    </label>
+                </div>
+
+                <div class="button-row">
+                    <button id="toggleBtn" class="btn btn-primary" type="button">一時停止</button>
+                    <button id="stepBtn" class="btn" type="button">1ステップ</button>
+                    <button id="skipBtn" class="btn" type="button">+10000</button>
+                    <button id="jumpBtn" class="btn" type="button">高速道路へジャンプ</button>
+                    <button id="resetBtn" class="btn" type="button">リセット</button>
+                    <button id="applyBtn" class="btn btn-accent" type="button">設定を適用</button>
+                </div>
+
+                <p id="statusText" class="status">初期デモとして300 cycle先まで再生済み</p>
+            </aside>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

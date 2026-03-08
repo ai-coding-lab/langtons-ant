@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Langton's Ant - Summary</title>
+    <style>
+        :root {
+            --bg1: #10142a;
+            --bg2: #1d2b58;
+            --bg3: #1f5d64;
+            --panel: rgba(12, 18, 36, 0.76);
+            --line: rgba(130, 170, 255, 0.34);
+            --text: #eef2ff;
+            --muted: #b6c3e6;
+            --accent: #7df2d3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 16px;
+            color: var(--text);
+            font-family: "Space Grotesk", "BIZ UDPGothic", "Noto Sans JP", sans-serif;
+            background: linear-gradient(130deg, var(--bg1), var(--bg2), var(--bg3));
+            background-size: 220% 220%;
+            animation: bgShift 8s ease-in-out infinite;
+            overflow: hidden;
+        }
+
+        @keyframes bgShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .wrap {
+            width: min(460px, 100%);
+            height: min(95vh, 860px);
+            display: grid;
+            grid-template-rows: auto auto auto auto;
+            align-content: center;
+            gap: 14px;
+        }
+
+        h1 {
+            font-size: clamp(1.65rem, 6vw, 2.4rem);
+            text-align: center;
+            letter-spacing: 0.02em;
+            text-shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+        }
+
+        .diagram,
+        .description,
+        .prompt {
+            opacity: 0;
+            animation: fadeSlideIn 0.4s ease forwards;
+        }
+
+        .diagram,
+        .description {
+            animation-delay: 1s;
+        }
+
+        .diagram {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 12px;
+        }
+
+        .description {
+            color: var(--muted);
+            text-align: center;
+            line-height: 1.5;
+            font-size: clamp(0.94rem, 2.4vw, 1.04rem);
+        }
+
+        .prompt {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 14px;
+            animation-delay: 2s;
+        }
+
+        .prompt h2 {
+            font-size: 0.92rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        ul {
+            list-style: none;
+            display: grid;
+            gap: 8px;
+        }
+
+        li {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeSlideIn 0.4s ease forwards;
+            padding-left: 18px;
+            position: relative;
+            font-size: clamp(0.85rem, 2.3vw, 0.95rem);
+            line-height: 1.35;
+            color: #dde6ff;
+        }
+
+        li::before {
+            content: "◆";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-size: 0.65rem;
+            top: 0.25rem;
+        }
+
+        li:nth-child(1) {
+            animation-delay: 3s;
+        }
+
+        li:nth-child(2) {
+            animation-delay: 4s;
+        }
+
+        li:nth-child(3) {
+            animation-delay: 5s;
+        }
+
+        svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <h1>Langton's Ant Playground</h1>
+
+        <div class="diagram" aria-hidden="true">
+            <svg viewBox="0 0 400 170" xmlns="http://www.w3.org/2000/svg">
+                <rect x="18" y="20" width="364" height="130" rx="10" fill="#eff4ff" opacity="0.94" />
+                <g stroke="#9db3de" stroke-width="1">
+                    <path d="M18 53H382M18 86H382M18 119H382" />
+                    <path d="M54 20V150M90 20V150M126 20V150M162 20V150M198 20V150M234 20V150M270 20V150M306 20V150M342 20V150" />
+                </g>
+                <rect x="162" y="53" width="36" height="33" fill="#1c284f" />
+                <polygon points="216,70 196,81 196,59" fill="#ff6d67" />
+                <path d="M206 54 Q236 54 236 77" fill="none" stroke="#31be96" stroke-width="3" marker-end="url(#arrow)" />
+                <text x="246" y="84" fill="#31be96" font-size="13">White → Right Turn</text>
+                <text x="96" y="136" fill="#4b5c88" font-size="13">単純な左右回転だけで予測困難な軌跡が生まれる</text>
+                <defs>
+                    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                        <path d="M0,0 L0,6 L9,3 z" fill="#31be96" />
+                    </marker>
+                </defs>
+            </svg>
+        </div>
+
+        <p class="description">白黒グリッド上のアリが進み続け、カオスから規則的な高速道路パターンへ変化する様子を観察</p>
+
+        <section class="prompt">
+            <h2>プロンプト(要約)</h2>
+            <ul>
+                <li>白で右回転・黒で左回転して反転するラングトンのアリ基本ルールを実装</li>
+                <li>開始/停止・速度調整・リセットと、ステップ数や向きの可視化UIを作成</li>
+                <li>グリッドサイズ・アリ数・ルール文字列を変えて複数条件を比較できるようにする</li>
+            </ul>
+        </section>
+    </div>
+</body>
+</html>

@@ -1,0 +1,314 @@
+:root {
+    --bg-top: #0f1326;
+    --bg-mid: #131a34;
+    --bg-bottom: #1d2851;
+    --panel: rgba(16, 24, 46, 0.78);
+    --panel-edge: rgba(143, 181, 255, 0.28);
+    --ink: #ecf0ff;
+    --muted: #a9b5dc;
+    --accent: #5ee6bf;
+    --accent-2: #ffb96c;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--ink);
+    background: radial-gradient(circle at 18% 15%, #243465 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, #1f5a5f 0%, transparent 42%),
+        linear-gradient(145deg, var(--bg-top), var(--bg-mid) 45%, var(--bg-bottom));
+    font-family: "Space Grotesk", "BIZ UDPGothic", "Noto Sans JP", sans-serif;
+    overflow-x: hidden;
+}
+
+.bg-pattern {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.22;
+    background-image: linear-gradient(rgba(122, 148, 224, 0.3) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(122, 148, 224, 0.3) 1px, transparent 1px);
+    background-size: 34px 34px;
+    animation: drift 14s linear infinite;
+}
+
+@keyframes drift {
+    from {
+        transform: translate(0, 0);
+    }
+    to {
+        transform: translate(34px, 34px);
+    }
+}
+
+.app-shell {
+    width: min(1180px, 96vw);
+    margin: 0 auto;
+    padding: clamp(14px, 2vw, 24px);
+    position: relative;
+    z-index: 1;
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.eyebrow {
+    margin: 0;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+}
+
+h1 {
+    margin: 6px 0;
+    font-size: clamp(1.45rem, 4vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.12;
+}
+
+.subtitle {
+    margin: 0;
+    color: var(--muted);
+    font-size: clamp(0.88rem, 2.4vw, 1.06rem);
+}
+
+.workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(300px, 0.9fr);
+    gap: 14px;
+    align-items: start;
+}
+
+.stage-card,
+.control-card {
+    background: var(--panel);
+    border: 1px solid var(--panel-edge);
+    border-radius: 18px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+}
+
+.stage-card {
+    padding: 12px;
+}
+
+.stage-meta {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.stat {
+    background: rgba(8, 14, 28, 0.58);
+    border: 1px solid rgba(144, 173, 243, 0.2);
+    border-radius: 12px;
+    padding: 6px 8px;
+    min-height: 54px;
+}
+
+.stat .label {
+    display: block;
+    color: var(--muted);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.stat .value {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.canvas-wrap {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: #eef3ff;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(90, 120, 180, 0.4);
+    transition: box-shadow 0.25s ease;
+}
+
+.canvas-wrap.flash {
+    box-shadow: 0 0 0 2px rgba(126, 235, 200, 0.45), 0 0 28px rgba(126, 235, 200, 0.38);
+}
+
+#simCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    image-rendering: pixelated;
+}
+
+.hint {
+    margin: 10px 2px 2px;
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.3;
+}
+
+.control-card {
+    padding: 12px;
+}
+
+.control-card h2 {
+    margin: 0 0 12px;
+    font-size: 1.05rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+}
+
+.preset-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.chip {
+    border: 1px solid rgba(160, 188, 255, 0.36);
+    border-radius: 999px;
+    padding: 7px 8px;
+    font-size: 0.75rem;
+    color: #deebff;
+    background: rgba(10, 19, 37, 0.78);
+    cursor: pointer;
+}
+
+.chip:hover {
+    border-color: rgba(126, 235, 200, 0.6);
+}
+
+.control-grid {
+    display: grid;
+    gap: 10px;
+}
+
+.field {
+    display: grid;
+    gap: 6px;
+}
+
+.field span {
+    font-size: 0.84rem;
+    color: var(--muted);
+}
+
+input[type="number"],
+input[type="text"],
+input[type="range"],
+select {
+    width: 100%;
+}
+
+input[type="number"],
+input[type="text"],
+select {
+    background: rgba(4, 10, 24, 0.66);
+    color: var(--ink);
+    border: 1px solid rgba(164, 189, 255, 0.28);
+    border-radius: 10px;
+    padding: 9px 10px;
+    font: inherit;
+}
+
+input[type="number"]:focus,
+input[type="text"]:focus,
+select:focus {
+    outline: 2px solid rgba(94, 230, 191, 0.45);
+    outline-offset: 1px;
+}
+
+input[type="range"] {
+    accent-color: var(--accent);
+}
+
+.button-row {
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.btn {
+    border: 1px solid rgba(158, 188, 255, 0.25);
+    background: rgba(8, 15, 31, 0.75);
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 9px 10px;
+    font: inherit;
+    cursor: pointer;
+    transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    border-color: rgba(158, 188, 255, 0.52);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-primary {
+    background: linear-gradient(140deg, #2ab88f, #1f8f7c);
+    border: none;
+}
+
+.btn-accent {
+    background: linear-gradient(140deg, #f4a750, #ea7e48);
+    border: none;
+}
+
+.status {
+    margin: 10px 2px 0;
+    font-size: 0.81rem;
+    color: #d4ddfc;
+    min-height: 1.3em;
+}
+
+@media (max-width: 1020px) {
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .control-card {
+        order: -1;
+    }
+
+    .button-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .app-shell {
+        width: 100vw;
+        padding: 10px;
+    }
+
+    .hero {
+        margin-bottom: 10px;
+    }
+
+    .stage-meta {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .preset-row {
+        grid-template-columns: 1fr;
+    }
+
+    .button-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
